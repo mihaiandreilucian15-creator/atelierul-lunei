@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#011c3e" />
+  <meta name="description" content="Fotografii cu ornamente și obiecte realizate la Atelierul Lunei.">
+  <title>Galerie | Atelierul Lunei</title>
+  <style>
+    :root { --bg:#f7f0e4; --paper:#fffaf1; --ink:#263b4b; --muted:#655f58; --accent:#a67a3b; --line:#e7d9c6; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Georgia,'Times New Roman',serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+    a { color:inherit; }
+    .container { width:min(1100px,calc(100% - 40px)); margin-inline:auto; }
+    header { background:#011c3e; color:#f8edd7; border-bottom:1px solid rgba(255,255,255,.12); }
+    .nav { min-height:152px; display:flex; align-items:center; justify-content:space-between; gap:28px; }
+    .header-title { font-size:clamp(1.35rem,2.6vw,2.25rem); line-height:1.2; font-weight:normal; max-width:580px; margin:0; color:#f8edd7; }
+    
+    nav { display:flex; gap:25px; flex-wrap:wrap; font-family:Arial,sans-serif; font-size:.92rem; }
+    nav a { text-decoration:none; }
+    nav a:hover, nav a:focus-visible { color:#e9c48a; text-decoration:underline; }
+    .hero { padding:34px 0 84px; text-align:center; background:#011c3e; color:#f8edd7; }
+    .hero-inner { width:min(1100px,calc(100% - 40px)); margin-inline:auto; }
+    .hero-logo { display:block; width:clamp(250px,33vw,430px); max-width:90%; height:auto; margin:0 auto 12px; }
+    .hero .eyebrow { color:#d7b883; }
+    .hero p { color:#e1d6c5; }
+    .hero .slogan { color:#d7b883; }
+    .eyebrow { font-family:Arial,sans-serif; text-transform:uppercase; letter-spacing:.22em; color:var(--accent); font-size:.76rem; font-weight:bold; }
+    h1 { font-size:clamp(2.4rem,6vw,4.6rem); line-height:1.13; margin:22px auto; max-width:850px; font-weight:normal; }
+    .hero p { max-width:650px; margin:0 auto 26px; font-size:1.16rem; color:#e1d6c5; }
+    .slogan { font-style:italic; color:var(--accent); font-size:1.24rem; }
+    .coming { display:inline-block; margin-top:32px; padding:10px 22px; border:1px solid var(--accent); background:transparent; color:#f8edd7; border-radius:100px; font:600 .8rem Arial,sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+    section.info { background:var(--paper); border-top:1px solid var(--line); padding:68px 0; }
+    .info-grid { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start; }
+    h2 { font-weight:normal; font-size:2rem; margin:0 0 18px; }
+    .info p { margin:0; color:var(--muted); }
+    .products-placeholder { padding:64px 0; text-align:center; }
+    .products-placeholder p { max-width:600px; margin:0 auto; color:var(--muted); }
+    .divider { width:68px; height:1px; background:var(--accent); margin:0 auto 24px; }
+    footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font: .86rem Arial,sans-serif; }
+    .footer-inner { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    @media(max-width:700px) { .nav { flex-direction:column; padding:16px 0 20px; gap:14px; } .header-title { text-align:center; } nav { justify-content:center; gap:18px; } .hero { padding:28px 0 68px; } .hero-logo { width:min(330px,85vw); } .info-grid { grid-template-columns:1fr; gap:38px; } section.info { padding:48px 0; } }
+  
+    .product-card { display:grid; grid-template-columns:1fr 1fr; gap:32px; text-align:left; background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:24px; max-width:900px; margin:30px auto 0; }
+    .product-photo { width:100%; display:block; border-radius:10px; }
+    .real-photo { width:120px; max-width:100%; border-radius:8px; margin-top:12px; }
+    .product-card p { margin:12px 0; } .price { font-size:2rem; color:var(--accent); }
+    .order { display:inline-block; background:#011c3e; color:#fffaf1; padding:12px 24px; border-radius:8px; text-decoration:none; font-family:Arial,sans-serif; }
+    .photo-note { font: .78rem Arial,sans-serif; color:var(--muted); display:block; margin-top:6px; }
+    @media(max-width:700px) { .product-card { grid-template-columns:1fr; padding:16px; gap:18px; } }
+  
+    .photo-trigger { display:block; padding:0; border:0; background:none; cursor:zoom-in; margin:0 auto; max-width:100%; }
+    .photo-dialog { border:0; padding:0; background:transparent; max-width:94vw; max-height:94dvh; overflow:visible; }
+    .photo-dialog::backdrop { background:rgba(0,0,0,.85); }
+    .photo-dialog img { display:block; max-width:90vw; max-height:85dvh; object-fit:contain; border-radius:8px; }
+    .photo-close { position:absolute; top:8px; right:8px; border:0; border-radius:50%; width:42px; height:42px; background:#fff; color:#222; font:28px Arial,sans-serif; cursor:pointer; }
+      .video-trigger { display:block; margin:16px auto 0; padding:10px 16px; border:1px solid var(--accent); border-radius:8px; background:var(--paper); color:var(--ink); font:600 .9rem Arial,sans-serif; cursor:pointer; }
+    .video-dialog { border:0; border-radius:12px; padding:52px 12px 12px; background:#111; width:min(850px,94vw); max-height:94dvh; }
+    .video-dialog::backdrop { background:rgba(0,0,0,.85); }
+    .video-dialog video { display:block; width:100%; max-height:75dvh; }
+      .gallery { padding: clamp(36px, 6vw, 68px) 0; }
+    .gallery h1 { margin: 0 0 24px; font-size: clamp(2rem, 5vw, 3rem); text-align: center; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; padding: 0; margin: 0; list-style: none; }
+    .gallery-grid a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); text-decoration: none; cursor: zoom-in; }
+    .gallery-grid a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .gallery-grid img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: var(--paper); }
+    .gallery-grid span { display: block; padding: 10px 14px; }
+      .martisor-promo { width:min(530px, calc(100% - 24px)); max-height:calc(100dvh - 24px); padding:0; border:1px solid var(--line); border-radius:16px; background:var(--paper); color:var(--ink); text-align:center; }
+    .martisor-promo::backdrop { background:rgba(1,28,62,.76); }
+    .martisor-promo > img { display:block; width:100%; height:auto; max-height:calc(100dvh - 162px); object-fit:contain; background:#fff3dd; }
+    .martisor-promo .photo-close { position:sticky; top:8px; float:right; margin:8px 8px -50px 0; z-index:1; }
+    .martisor-promo-copy { padding:10px 12px 14px; }
+    .martisor-promo h2 { font-size:1.28rem; line-height:1.2; margin:0; }
+    .martisor-promo p { font: .9rem/1.35 Arial,sans-serif; margin:6px 0 10px; }
+    .martisor-promo .order { padding:10px 16px; }
+      .martisoare-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:20px; margin-top:24px; }
+    .martisoare-photos img { display:block; width:100%; height:auto; border-radius:12px; }
+  </style>
+<link rel="stylesheet" href="shop.css"></head>
+<body>
+  <header>
+    <div class="container nav">
+      <p class="header-title">Lucruri mici, create cu dragoste.</p>
+      <nav aria-label="Navigare principală"><a href="index.html#acasa">Acasă</a><details class="menu"><summary>Produse</summary><div><a href="index.html#martisoare">Mărțișoare</a><a href="ornamente-craciun.html">Ornamente de Crăciun</a><a href="personalizari.html">Personalizări</a><a href="corporate.html">Corporate</a></div></details><a href="galerie.html" aria-current="page">Galerie</a><a href="despre-noi.html">Despre noi</a><a href="contact.html">Contact</a><a href="cos.html">Coș (<span data-count>0</span>)</a></nav>
+    </div>
+  </header>
+
+  <main>
+  <section class="gallery" id="galerie" aria-labelledby="gallery-title">
+    <div class="container">
+      <h1 id="gallery-title">Galerie</h1>
+      <ul class="gallery-grid">
+        <li><a href="assets/atelier-foto-06.webp" aria-label="Mărește fotografia: Set de patru globuri colorate"><img src="assets/atelier-foto-06.webp" alt="Set de patru globuri colorate" loading="lazy" decoding="async"><span>Set de patru globuri colorate</span></a></li>
+        <li><a href="assets/atelier-foto-11.webp" aria-label="Mărește fotografia: Glob colorat cu căsuță"><img src="assets/atelier-foto-11.webp" alt="Glob colorat cu căsuță" loading="lazy" decoding="async"><span>Glob colorat cu căsuță</span></a></li>
+        <li><a href="assets/atelier-foto-12.webp" aria-label="Mărește fotografia: Glob colorat cu om de zăpadă"><img src="assets/atelier-foto-12.webp" alt="Glob colorat cu om de zăpadă" loading="lazy" decoding="async"><span>Glob colorat cu om de zăpadă</span></a></li>
+        <li><a href="assets/atelier-foto-10.webp" aria-label="Mărește fotografia: Moșuleți albi cu stele"><img src="assets/atelier-foto-10.webp" alt="Moșuleți albi cu stele" loading="lazy" decoding="async"><span>Moșuleți albi cu stele</span></a></li>
+        <li><a href="assets/atelier-foto-08.webp" aria-label="Mărește fotografia: Set de globuri albe cu șnur"><img src="assets/atelier-foto-08.webp" alt="Set de globuri albe cu șnur" loading="lazy" decoding="async"><span>Set de globuri albe cu șnur</span></a></li>
+        <li><a href="assets/atelier-foto-07.webp" aria-label="Mărește fotografia: Glob alb cu animale în relief"><img src="assets/atelier-foto-07.webp" alt="Glob alb cu animale în relief" loading="lazy" decoding="async"><span>Glob alb cu animale în relief</span></a></li>
+        <li><a href="assets/atelier-foto-02.webp" aria-label="Mărește fotografia: Globuri cu panglici colorate"><img src="assets/atelier-foto-02.webp" alt="Globuri cu panglici colorate" loading="lazy" decoding="async"><span>Globuri cu panglici colorate</span></a></li>
+        <li><a href="assets/atelier-foto-03.webp" aria-label="Mărește fotografia: Glob albastru cu peisaj de iarnă"><img src="assets/atelier-foto-03.webp" alt="Glob albastru cu peisaj de iarnă" loading="lazy" decoding="async"><span>Glob albastru cu peisaj de iarnă</span></a></li>
+        <li><a href="assets/atelier-foto-04.webp" aria-label="Mărește fotografia: Glob roșu cu fulg și cadou"><img src="assets/atelier-foto-04.webp" alt="Glob roșu cu fulg și cadou" loading="lazy" decoding="async"><span>Glob roșu cu fulg și cadou</span></a></li>
+        <li><a href="assets/atelier-foto-05.webp" aria-label="Mărește fotografia: Glob auriu cu brăduț"><img src="assets/atelier-foto-05.webp" alt="Glob auriu cu brăduț" loading="lazy" decoding="async"><span>Glob auriu cu brăduț</span></a></li>
+        <li><a href="assets/atelier-foto-01.webp" aria-label="Mărește fotografia: Globuri în roșu, auriu și albastru"><img src="assets/atelier-foto-01.webp" alt="Globuri în roșu, auriu și albastru" loading="lazy" decoding="async"><span>Globuri în roșu, auriu și albastru</span></a></li>
+        <li><a href="assets/atelier-foto-09.webp" aria-label="Mărește fotografia: Patru modele de globuri albe"><img src="assets/atelier-foto-09.webp" alt="Patru modele de globuri albe" loading="lazy" decoding="async"><span>Patru modele de globuri albe</span></a></li>
+        <li><a href="assets/atelier-foto-13.webp" aria-label="Mărește fotografia: Glob cu căsuță și panglică"><img src="assets/atelier-foto-13.webp" alt="Glob cu căsuță și panglică" loading="lazy" decoding="async"><span>Glob cu căsuță și panglică</span></a></li>
+        <li><a href="assets/atelier-foto-14.webp" aria-label="Mărește fotografia: Moșuleți pe imprimanta 3D"><img src="assets/atelier-foto-14.webp" alt="Moșuleți pe imprimanta 3D" loading="lazy" decoding="async"><span>Moșuleți pe imprimanta 3D</span></a></li>
+        <li><a href="assets/atelier-foto-15.webp" aria-label="Mărește fotografia: Ornamente decupate și bărcuță"><img src="assets/atelier-foto-15.webp" alt="Ornamente decupate și bărcuță" loading="lazy" decoding="async"><span>Ornamente decupate și bărcuță</span></a></li>
+        <li><a href="assets/atelier-foto-16.webp" aria-label="Mărește fotografia: Modele albe cu scene de iarnă"><img src="assets/atelier-foto-16.webp" alt="Modele albe cu scene de iarnă" loading="lazy" decoding="async"><span>Modele albe cu scene de iarnă</span></a></li>
+      </ul>
+    </div>
+  </section>
+  <dialog id="gallery-dialog" class="photo-dialog" aria-label="Fotografie mărită">
+    <form method="dialog"><button class="photo-close" aria-label="Închide fotografia" autofocus>×</button></form>
+    <img alt="">
+  </dialog>
+</main>
+<footer>
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Atelierul Lunei</span>
+      <a href="mailto:atelierul.lunei@gmail.com">atelierul.lunei@gmail.com</a><span>Din familia noastră, în casa voastră.</span>
+    </div>
+  </footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script>
+  const gallery = document.getElementById('galerie');
+  const galleryDialog = document.getElementById('gallery-dialog');
+  const galleryPhoto = galleryDialog.querySelector('img');
+
+  gallery.addEventListener('click', (event) => {
+    const link = event.target.closest('.gallery-grid a');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !galleryDialog.showModal) return;
+    event.preventDefault();
+    galleryPhoto.alt = link.querySelector('img').alt;
+    galleryPhoto.src = link.href;
+    galleryDialog.showModal();
+  });
+
+  galleryDialog.addEventListener('click', (event) => {
+    if (event.target === galleryDialog) galleryDialog.close();
+  });
+</script>
+<script src="cart.js" defer></script>
+</body>
+</html>
