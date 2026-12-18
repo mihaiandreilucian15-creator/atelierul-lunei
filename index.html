@@ -59,13 +59,20 @@
     .video-dialog { border:0; border-radius:12px; padding:52px 12px 12px; background:#111; width:min(850px,94vw); max-height:94dvh; }
     .video-dialog::backdrop { background:rgba(0,0,0,.85); }
     .video-dialog video { display:block; width:100%; max-height:75dvh; }
+      .gallery { padding: clamp(36px, 6vw, 68px) 0; }
+    .gallery h2 { text-align: center; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; padding: 0; margin: 0; list-style: none; }
+    .gallery-grid a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); text-decoration: none; cursor: zoom-in; }
+    .gallery-grid a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    .gallery-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .gallery-grid span { display: block; padding: 10px 14px; }
   </style>
 <link rel="stylesheet" href="shop.css"></head>
 <body>
   <header>
     <div class="container nav">
       <p class="header-title">Lucruri mici, create cu dragoste.</p>
-      <nav aria-label="Navigare principală"><a href="index.html#acasa">Acasă</a><details class="menu"><summary>Produse</summary><div><a href="ornamente-craciun.html">Ornamente de Crăciun</a><a href="personalizari.html">Personalizări</a><a href="corporate.html">Corporate</a></div></details><a href="despre-noi.html">Despre noi</a><a href="contact.html">Contact</a><a href="cos.html">Coș (<span data-count>0</span>)</a></nav>
+      <nav aria-label="Navigare principală"><a href="index.html#acasa">Acasă</a><details class="menu"><summary>Produse</summary><div><a href="ornamente-craciun.html">Ornamente de Crăciun</a><a href="personalizari.html">Personalizări</a><a href="corporate.html">Corporate</a></div></details><a href="#galerie">Galerie</a><a href="despre-noi.html">Despre noi</a><a href="contact.html">Contact</a><a href="cos.html">Coș (<span data-count>0</span>)</a></nav>
     </div>
   </header>
 
@@ -97,7 +104,24 @@
 
     <section class="container shop" id="produse"><h2>Colecțiile noastre</h2><div class="tiles"><article class="tile"><a href="ornamente-craciun.html"><img src="assets/iarna-fermecata.webp" alt="Ornamente de Crăciun"></a><h2>Ornamente de Crăciun</h2><a class="btn" href="ornamente-craciun.html">Descoperă colecția</a></article><article class="tile"><a href="personalizari.html"><img src="assets/personalizari-comanda.png" alt="Personalizări la comandă"></a><h2>Personalizări</h2><p>Cadouri și obiecte create pentru tine.</p><a class="btn" href="personalizari.html">Descoperă</a></article><article class="tile"><a href="corporate.html"><img src="assets/corporate-promotionale.png" alt="Soluții corporate personalizate"></a><h2>Corporate</h2><p>Soluții personalizate pentru firme.</p><a class="btn" href="corporate.html">Descoperă</a></article></div></section>
 
-    <section class="info" id="contact">
+      <section class="gallery" id="galerie" aria-labelledby="gallery-title">
+    <div class="container">
+      <h2 id="gallery-title">Galerie</h2>
+      <ul class="gallery-grid">
+        <li><a href="assets/mosulet-real.jpg" aria-label="Mărește fotografia: Moșuleț de Crăciun"><img src="assets/mosulet-real.jpg" alt="Moșuleț de Crăciun" loading="lazy" decoding="async"><span>Moșuleț de Crăciun</span></a></li>
+        <li><a href="assets/glob-personalizat.png" aria-label="Mărește fotografia: Glob personalizat"><img src="assets/glob-personalizat.png" alt="Glob personalizat" loading="lazy" decoding="async"><span>Glob personalizat</span></a></li>
+        <li><a href="assets/casuta.png" aria-label="Mărește fotografia: Căsuță decorativă"><img src="assets/casuta.png" alt="Căsuță decorativă" loading="lazy" decoding="async"><span>Căsuță decorativă</span></a></li>
+        <li><a href="assets/reni.png" aria-label="Mărește fotografia: Reni decorativi"><img src="assets/reni.png" alt="Reni decorativi" loading="lazy" decoding="async"><span>Reni decorativi</span></a></li>
+        <li><a href="assets/bradut.png" aria-label="Mărește fotografia: Brăduț decorativ"><img src="assets/bradut.png" alt="Brăduț decorativ" loading="lazy" decoding="async"><span>Brăduț decorativ</span></a></li>
+        <li><a href="assets/sanie-reni.png" aria-label="Mărește fotografia: Sanie cu reni"><img src="assets/sanie-reni.png" alt="Sanie cu reni" loading="lazy" decoding="async"><span>Sanie cu reni</span></a></li>
+      </ul>
+    </div>
+  </section>
+  <dialog id="gallery-dialog" class="photo-dialog" aria-label="Fotografie mărită">
+    <form method="dialog"><button class="photo-close" aria-label="Închide fotografia" autofocus>×</button></form>
+    <img alt="">
+  </dialog>
+<section class="info" id="contact">
       <div class="container" style="text-align:center">
         <div class="eyebrow">Ținem legătura</div>
         <h2>Contactează-ne</h2>
@@ -113,4 +137,22 @@
     </div>
   </footer>
   <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+  const gallery = document.getElementById('galerie');
+  const galleryDialog = document.getElementById('gallery-dialog');
+  const galleryPhoto = galleryDialog.querySelector('img');
+
+  gallery.addEventListener('click', (event) => {
+    const link = event.target.closest('.gallery-grid a');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !galleryDialog.showModal) return;
+    event.preventDefault();
+    galleryPhoto.alt = link.querySelector('img').alt;
+    galleryPhoto.src = link.href;
+    galleryDialog.showModal();
+  });
+
+  galleryDialog.addEventListener('click', (event) => {
+    if (event.target === galleryDialog) galleryDialog.close();
+  });
+</script>
 <script src="cart.js" defer></script></body></html>
