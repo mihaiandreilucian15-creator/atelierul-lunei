@@ -64,7 +64,7 @@
     .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 20px; padding: 0; margin: 0; list-style: none; }
     .gallery-grid a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); text-decoration: none; cursor: zoom-in; }
     .gallery-grid a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-    .gallery-grid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+    .gallery-grid img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: var(--paper); }
     .gallery-grid span { display: block; padding: 10px 14px; }
   </style>
 <link rel="stylesheet" href="shop.css"></head>
@@ -108,12 +108,22 @@
     <div class="container">
       <h2 id="gallery-title">Galerie</h2>
       <ul class="gallery-grid">
-        <li><a href="assets/mosulet-real.jpg" aria-label="Mărește fotografia: Moșuleț de Crăciun"><img src="assets/mosulet-real.jpg" alt="Moșuleț de Crăciun" loading="lazy" decoding="async"><span>Moșuleț de Crăciun</span></a></li>
-        <li><a href="assets/glob-personalizat.png" aria-label="Mărește fotografia: Glob personalizat"><img src="assets/glob-personalizat.png" alt="Glob personalizat" loading="lazy" decoding="async"><span>Glob personalizat</span></a></li>
-        <li><a href="assets/casuta.png" aria-label="Mărește fotografia: Căsuță decorativă"><img src="assets/casuta.png" alt="Căsuță decorativă" loading="lazy" decoding="async"><span>Căsuță decorativă</span></a></li>
-        <li><a href="assets/reni.png" aria-label="Mărește fotografia: Reni decorativi"><img src="assets/reni.png" alt="Reni decorativi" loading="lazy" decoding="async"><span>Reni decorativi</span></a></li>
-        <li><a href="assets/bradut.png" aria-label="Mărește fotografia: Brăduț decorativ"><img src="assets/bradut.png" alt="Brăduț decorativ" loading="lazy" decoding="async"><span>Brăduț decorativ</span></a></li>
-        <li><a href="assets/sanie-reni.png" aria-label="Mărește fotografia: Sanie cu reni"><img src="assets/sanie-reni.png" alt="Sanie cu reni" loading="lazy" decoding="async"><span>Sanie cu reni</span></a></li>
+        <li><a href="assets/atelier-foto-06.webp" aria-label="Mărește fotografia: Set de patru globuri colorate"><img src="assets/atelier-foto-06.webp" alt="Set de patru globuri colorate" loading="lazy" decoding="async"><span>Set de patru globuri colorate</span></a></li>
+        <li><a href="assets/atelier-foto-11.webp" aria-label="Mărește fotografia: Glob colorat cu căsuță"><img src="assets/atelier-foto-11.webp" alt="Glob colorat cu căsuță" loading="lazy" decoding="async"><span>Glob colorat cu căsuță</span></a></li>
+        <li><a href="assets/atelier-foto-12.webp" aria-label="Mărește fotografia: Glob colorat cu om de zăpadă"><img src="assets/atelier-foto-12.webp" alt="Glob colorat cu om de zăpadă" loading="lazy" decoding="async"><span>Glob colorat cu om de zăpadă</span></a></li>
+        <li><a href="assets/atelier-foto-10.webp" aria-label="Mărește fotografia: Moșuleți albi cu stele"><img src="assets/atelier-foto-10.webp" alt="Moșuleți albi cu stele" loading="lazy" decoding="async"><span>Moșuleți albi cu stele</span></a></li>
+        <li><a href="assets/atelier-foto-08.webp" aria-label="Mărește fotografia: Set de globuri albe cu șnur"><img src="assets/atelier-foto-08.webp" alt="Set de globuri albe cu șnur" loading="lazy" decoding="async"><span>Set de globuri albe cu șnur</span></a></li>
+        <li><a href="assets/atelier-foto-07.webp" aria-label="Mărește fotografia: Glob alb cu animale în relief"><img src="assets/atelier-foto-07.webp" alt="Glob alb cu animale în relief" loading="lazy" decoding="async"><span>Glob alb cu animale în relief</span></a></li>
+        <li><a href="assets/atelier-foto-02.webp" aria-label="Mărește fotografia: Globuri cu panglici colorate"><img src="assets/atelier-foto-02.webp" alt="Globuri cu panglici colorate" loading="lazy" decoding="async"><span>Globuri cu panglici colorate</span></a></li>
+        <li><a href="assets/atelier-foto-03.webp" aria-label="Mărește fotografia: Glob albastru cu peisaj de iarnă"><img src="assets/atelier-foto-03.webp" alt="Glob albastru cu peisaj de iarnă" loading="lazy" decoding="async"><span>Glob albastru cu peisaj de iarnă</span></a></li>
+        <li><a href="assets/atelier-foto-04.webp" aria-label="Mărește fotografia: Glob roșu cu fulg și cadou"><img src="assets/atelier-foto-04.webp" alt="Glob roșu cu fulg și cadou" loading="lazy" decoding="async"><span>Glob roșu cu fulg și cadou</span></a></li>
+        <li><a href="assets/atelier-foto-05.webp" aria-label="Mărește fotografia: Glob auriu cu brăduț"><img src="assets/atelier-foto-05.webp" alt="Glob auriu cu brăduț" loading="lazy" decoding="async"><span>Glob auriu cu brăduț</span></a></li>
+        <li><a href="assets/atelier-foto-01.webp" aria-label="Mărește fotografia: Globuri în roșu, auriu și albastru"><img src="assets/atelier-foto-01.webp" alt="Globuri în roșu, auriu și albastru" loading="lazy" decoding="async"><span>Globuri în roșu, auriu și albastru</span></a></li>
+        <li><a href="assets/atelier-foto-09.webp" aria-label="Mărește fotografia: Patru modele de globuri albe"><img src="assets/atelier-foto-09.webp" alt="Patru modele de globuri albe" loading="lazy" decoding="async"><span>Patru modele de globuri albe</span></a></li>
+        <li><a href="assets/atelier-foto-13.webp" aria-label="Mărește fotografia: Glob cu căsuță și panglică"><img src="assets/atelier-foto-13.webp" alt="Glob cu căsuță și panglică" loading="lazy" decoding="async"><span>Glob cu căsuță și panglică</span></a></li>
+        <li><a href="assets/atelier-foto-14.webp" aria-label="Mărește fotografia: Moșuleți pe imprimanta 3D"><img src="assets/atelier-foto-14.webp" alt="Moșuleți pe imprimanta 3D" loading="lazy" decoding="async"><span>Moșuleți pe imprimanta 3D</span></a></li>
+        <li><a href="assets/atelier-foto-15.webp" aria-label="Mărește fotografia: Ornamente decupate și bărcuță"><img src="assets/atelier-foto-15.webp" alt="Ornamente decupate și bărcuță" loading="lazy" decoding="async"><span>Ornamente decupate și bărcuță</span></a></li>
+        <li><a href="assets/atelier-foto-16.webp" aria-label="Mărește fotografia: Modele albe cu scene de iarnă"><img src="assets/atelier-foto-16.webp" alt="Modele albe cu scene de iarnă" loading="lazy" decoding="async"><span>Modele albe cu scene de iarnă</span></a></li>
       </ul>
     </div>
   </section>
