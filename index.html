@@ -66,6 +66,14 @@
     .gallery-grid a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
     .gallery-grid img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: var(--paper); }
     .gallery-grid span { display: block; padding: 10px 14px; }
+      .martisor-promo { width:min(530px, calc(100% - 24px)); max-height:calc(100dvh - 24px); padding:0; border:1px solid var(--line); border-radius:16px; background:var(--paper); color:var(--ink); text-align:center; }
+    .martisor-promo::backdrop { background:rgba(1,28,62,.76); }
+    .martisor-promo > img { display:block; width:100%; height:auto; max-height:calc(100dvh - 162px); object-fit:contain; background:#fff3dd; }
+    .martisor-promo .photo-close { position:sticky; top:8px; float:right; margin:8px 8px -50px 0; z-index:1; }
+    .martisor-promo-copy { padding:10px 12px 14px; }
+    .martisor-promo h2 { font-size:1.28rem; line-height:1.2; margin:0; }
+    .martisor-promo p { font: .9rem/1.35 Arial,sans-serif; margin:6px 0 10px; }
+    .martisor-promo .order { padding:10px 16px; }
   </style>
 <link rel="stylesheet" href="shop.css"></head>
 <body>
@@ -165,4 +173,31 @@
     if (event.target === galleryDialog) galleryDialog.close();
   });
 </script>
-<script src="cart.js" defer></script></body></html>
+<script src="cart.js" defer></script><dialog id="martisor-promo" class="martisor-promo" aria-labelledby="martisor-title" aria-describedby="martisor-details">
+  <form method="dialog"><button class="photo-close" aria-label="Închide anunțul" autofocus>×</button></form>
+  <img src="assets/martisoare-2027.webp" width="1199" height="1312" alt="Afiș cu modele de mărțișoare imprimate 3D, inclusiv trifoi, pisicuță, soare și ghiocel">
+  <div class="martisor-promo-copy">
+    <h2 id="martisor-title">Mărțișoare 2027</h2>
+    <p id="martisor-details"><strong>5 lei/bucată</strong> · Preț negociabil la comenzi mari</p>
+    <a class="order" href="contact.html">Contact pentru comenzi</a>
+  </div>
+</dialog>
+<script>
+  (() => {
+    const promo = document.getElementById('martisor-promo');
+    const key = 'atelierul-lunei-martisoare-2027-seen';
+    if (location.hash || typeof promo.showModal !== 'function') return;
+    try {
+      if (sessionStorage.getItem(key)) return;
+    } catch { /* The announcement still works with storage blocked. */ }
+    promo.showModal();
+    try { sessionStorage.setItem(key, '1'); } catch { /* Storage is optional. */ }
+    promo.addEventListener('click', (event) => {
+      if (event.target !== promo) return;
+      const bounds = promo.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right ||
+          event.clientY < bounds.top || event.clientY > bounds.bottom) promo.close();
+    });
+  })();
+</script>
+</body></html>
